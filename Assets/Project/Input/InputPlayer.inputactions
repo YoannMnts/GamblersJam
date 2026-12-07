@@ -1,0 +1,57 @@
+{
+    "version": 1,
+    "name": "InputPlayer",
+    "maps": [
+        {
+            "name": "Flipper",
+            "id": "9106080f-895b-4512-b648-6c75fa06ec20",
+            "actions": [
+                {
+                    "name": "RightFlipper",
+                    "type": "Button",
+                    "id": "b7929b2d-1764-44bd-be5b-fe46e1eaec1c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "LeftFlipper",
+                    "type": "Button",
+                    "id": "16fdc5fb-d572-497c-b7c3-722670535235",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "123f697d-24a7-4f19-8ed0-e4e60583a21c",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RightFlipper",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "68491a6f-cbd1-4c85-9b51-76bed55ca66c",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LeftFlipper",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
