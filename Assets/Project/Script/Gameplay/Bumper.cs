@@ -23,22 +23,22 @@ namespace Project.Gameplay
             TryPush(collision.rigidbody);
         }
 
-        private void TryPush(Rigidbody2D ballRb)
+        private void TryPush(Rigidbody2D ball)
         {
-            if (ballRb == null) return;
-            if (!string.IsNullOrEmpty(ballTag) && !ballRb.CompareTag(ballTag)) return;
+            if (ball == null) return;
+            if (!string.IsNullOrEmpty(ballTag) && !ball.CompareTag(ballTag)) return;
 
             Vector2 dir = pushAwayFromCenter
-                ? (ballRb.worldCenterOfMass - (Vector2)transform.position).normalized
+                ? (ball.worldCenterOfMass - (Vector2)transform.position).normalized
                 : customDirection.normalized;
 
             if (dir.sqrMagnitude < 0.0001f)
                 dir = Vector2.up;
 
             if (resetVelocityBeforePush)
-                ballRb.linearVelocity = Vector2.zero;
+                ball.linearVelocity = Vector2.zero;
 
-            ballRb.AddForce(dir * impulseForce, ForceMode2D.Impulse);
+            ball.AddForce(dir * impulseForce, ForceMode2D.Impulse);
         }
     }
 }
