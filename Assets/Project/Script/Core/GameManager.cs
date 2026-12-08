@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Project.Core.Project.Script.Core
+namespace Project.Core
 {
     public class GameManager : MonoBehaviour
     {
@@ -11,9 +11,12 @@ namespace Project.Core.Project.Script.Core
 
         public event Action ReloadPressed;
         public event Action ReloadUnPressed;
+
+        private bool isInFlipperZone =  false;
         
         public void OnLeftClick(InputAction.CallbackContext context)
         {
+            if(!isInFlipperZone) return;
             if (context.started || context.performed)
                 LeftPressed?.Invoke(true);
             else if (context.canceled)
@@ -22,7 +25,8 @@ namespace Project.Core.Project.Script.Core
 
         public void OnRightClick(InputAction.CallbackContext context)
         {
-            if (context.started || context.performed)
+            if(!isInFlipperZone) return;
+            if (context.started || context.performed )
                 RightPressed?.Invoke(true);
             else if (context.canceled)
                 RightPressed?.Invoke(false);
@@ -30,9 +34,10 @@ namespace Project.Core.Project.Script.Core
 
         public void OnSpaceClick(InputAction.CallbackContext context)
         {
+            if(!isInFlipperZone) return;
+            
             if (context.started || context.performed)
             {
-                
                 ReloadPressed?.Invoke();
             }
             else if (context.canceled)
@@ -40,5 +45,17 @@ namespace Project.Core.Project.Script.Core
                 ReloadUnPressed?.Invoke();
             }
         }
+
+        private void OnMouseEnter()
+        {
+            Debug.Log("Souris");
+            isInFlipperZone = true;
+        }
+
+        private void OnMouseExit()
+        {
+            isInFlipperZone = false;
+        }
+
     }
 }

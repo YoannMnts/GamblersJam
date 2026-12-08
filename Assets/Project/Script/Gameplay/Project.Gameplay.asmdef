@@ -2,7 +2,8 @@
     "name": "Project.Gameplay",
     "rootNamespace": "Project.Gameplay",
     "references": [
-        "GUID:e1d972360a8ab43438e9fe7a47386639"
+        "GUID:e1d972360a8ab43438e9fe7a47386639",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
