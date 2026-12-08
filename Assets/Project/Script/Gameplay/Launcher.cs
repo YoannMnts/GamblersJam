@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Project.Core;
 using Project.Core.Project.Script.Core;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace Project.Gameplay
         
         [Header("Ball Detection")]
         [SerializeField] private string ballTag = "Ball";
-        [SerializeField] private Rigidbody2D targetBall;
+        [SerializeField] private List<Rigidbody2D> targetBall;
         private bool isCharging;
         
         private float charge;
@@ -57,27 +58,30 @@ namespace Project.Gameplay
 
         private void PushBall(float impulse)
         {
-            if (targetBall == null) return;
-            if (!string.IsNullOrEmpty(ballTag) && !targetBall.CompareTag(ballTag)) return;
+            if (targetBall.Count == 0) return;
 
             Vector2 dir = Vector2.up.sqrMagnitude > 0.0001f
                 ? Vector2.up.normalized
                 : Vector2.up;
             
-            targetBall.linearVelocity = Vector2.zero;
-            targetBall.AddForce(dir * impulse, ForceMode2D.Impulse);
+            foreach (var ball in targetBall)
+            {
+                ball.linearVelocity = Vector2.zero;
+                ball.AddForce(dir * impulse, ForceMode2D.Impulse);
+            }
+            
         }
         
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.attachedRigidbody != null && other.CompareTag(ballTag))
-                targetBall = other.attachedRigidbody;
+                targetBall.Add(other.attachedRigidbody);
         }
 
         private void OnTriggerExit2D(Collider2D other)
         {
-            if (other.attachedRigidbody != null && other.attachedRigidbody == targetBall)
-                targetBall = null;
+            if (other.attachedRigidbody != null && other.CompareTag(ballTag))
+                targetBall.Remove(other.attachedRigidbody);
         }
     }
     

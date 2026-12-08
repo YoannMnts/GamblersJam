@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
+using Goblfin;
 using UnityEngine;
 
-namespace Goblfin
+namespace Project.Core.PoolObjectSysteme
 {
     public class PoolManager : MonoBehaviour
     {
@@ -19,6 +20,9 @@ namespace Goblfin
         [Header("Prefabs")]
         [SerializeField] private List<PoolEntry> ballPrefabs = new();
 
+        [SerializeField] private Transform spawner;
+        private GameObject balls;
+
         private void Start()
         {
             var needed = new Dictionary<GameObject, int>();
@@ -26,7 +30,10 @@ namespace Goblfin
             CountPrefabs(needed);
 
             foreach (var (prefab, count) in needed)
-                PrefabPool.Prewarm(prefab, Mathf.Min(count, maxPerPrefab));
+            {
+                balls = prefab;
+                PrefabPool.Prewarm(balls, Mathf.Min(count, maxPerPrefab));
+            }
         }
 
         private void CountPrefabs(Dictionary<GameObject, int> needed)
@@ -38,6 +45,11 @@ namespace Goblfin
                 needed.TryGetValue(entry.prefab, out int current);
                 needed[entry.prefab] = current + entry.count;
             }
+        }
+        
+        public void SpawnerBille(float number)
+        {
+            GameObject obj = PrefabPool.Get(balls, spawner.position, spawner.rotation);
         }
     }
 }
