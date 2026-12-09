@@ -2,28 +2,26 @@ using UnityEngine;
 
 namespace Project.Gameplay
 {
-    public class LayerCast : MonoBehaviour
+    public class BilleSetup : MonoBehaviour
     {
         [SerializeField] private float distance = 5f;
         [SerializeField] private Vector2 direction = Vector2.down;
         [SerializeField] private LayerMask targetLayers;
 
-        private SpriteRenderer spriteRenderer;
+        [field:SerializeField] public SpriteRenderer spriteRenderer {get; private set;}
         private int currentOrder;
         private int nextOrder;
-        private Collider2D selfCollider;
+        [field:SerializeField] public Collider2D selfCollider {get; private set;}
 
         private void Awake()
         {
             selfCollider = GetComponent<Collider2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
         }
-
         private void Start()
         {
             currentOrder = 1;
         }
-
         private void Update()
         {
             Vector2 origin = transform.position;
