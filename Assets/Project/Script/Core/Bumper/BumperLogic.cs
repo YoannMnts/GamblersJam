@@ -15,6 +15,9 @@ namespace Project.Gameplay.Bumper
         [Header("Filter")]
         [SerializeField]
         public string ballTag = "Ball";
+        
+        [Header("Score")]
+        public int winScore = 10;
     }
     public class BumperLogic
     {
@@ -37,6 +40,11 @@ namespace Project.Gameplay.Bumper
                 ball.linearVelocity = Vector2.zero;
 
             ball.AddForce(dir * BumperSettings.impulseForce, ForceMode2D.Impulse);
+        }
+
+        public int WinPoint(int currentScore)
+        {
+            return currentScore+= BumperSettings.winScore;
         }
     }
 }
