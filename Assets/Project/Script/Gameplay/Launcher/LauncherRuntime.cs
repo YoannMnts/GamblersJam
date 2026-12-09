@@ -4,11 +4,14 @@ using UnityEngine;
 
 namespace Project.Gameplay.Launcher
 {
+    //j'ai l'impression que tout t'es runtime c'est des manager enfaite,
+    //ce qui en soit est pas mal mais ils sont ancrer dans le Runtime
     public class LauncherRuntime : MonoBehaviour
     {
         [SerializeField] private GameManager pressed;
         
         [Header("Ball Detection")]
+        //tous ce qui ets list, tableau, dictionnaire met un "s" a la fin stp, c'est plus comprehensible pour un lecteur
         [SerializeField] private List<Rigidbody2D> targetBall;
         [SerializeField] private LauncherSettings logicSettings;
 
@@ -36,10 +39,10 @@ namespace Project.Gameplay.Launcher
         public void Fire()
         {
             if (Logic.TryToFire(out float impulse))
-                PushBall(impulse);
+                PushBalls(impulse);
         }
         
-        private void PushBall(float impulse)
+        private void PushBalls(float impulse)
         {
             if (targetBall.Count == 0) return;
 

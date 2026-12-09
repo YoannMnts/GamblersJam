@@ -18,20 +18,24 @@ namespace Project.Gameplay.Flipper
         public float directionSign = 1f;
     }
 
+    //de ce que j'en comprend c'est plus un manager de tous les flipper nn ?
     public class FlipperRuntime : MonoBehaviour
     {
         [SerializeField] private FlipperSide side;
         [SerializeField] private List<FlipperHingeEntry> hinges = new();
+        //dans une data (les deux autres en vrai c'est ok)
         [SerializeField] private FlipperSettings settings = new();
-
+        
         private FlipperLogic logic;
         private GameManager gameManager;
 
         private void Awake()
         {
-            logic = new FlipperLogic(settings);
-            gameManager = FindFirstObjectByType<GameManager>();
-            foreach (var flipper in hinges) if (flipper?.hinge != null) flipper.hinge.useMotor = true;
+            logic = new FlipperLogic(settings); //a mettre direcement dans la logique
+            gameManager = FindFirstObjectByType<GameManager>(); //bon... le static c'est mieux hein
+            foreach (var flipper in hinges) 
+                if (flipper?.hinge != null) 
+                    flipper.hinge.useMotor = true;
         }
 
         private void OnEnable()
@@ -60,7 +64,7 @@ namespace Project.Gameplay.Flipper
             {
                 if (flipper?.hinge == null) continue;
                 var motor = flipper.hinge.motor;
-                motor.motorSpeed = logic.GetMotorSpeed(flipper.directionSign);
+                motor.motorSpeed = logic.GetMotorSpeed(flipper.directionSign); //très bien
                 motor.maxMotorTorque = logic.MaxTorque;
                 flipper.hinge.motor = motor;
             }

@@ -4,6 +4,7 @@ using UnityEngine.Pool;
 
 namespace Goblfin
 {
+	//ptn il est vraiment cool ce script, j'en prend note
 	public static class PrefabPool
 	{
 		private static readonly Dictionary<GameObject, ObjectPool<GameObject>> Pools = new();

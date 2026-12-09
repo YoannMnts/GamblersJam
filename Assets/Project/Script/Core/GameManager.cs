@@ -4,8 +4,13 @@ using UnityEngine.InputSystem;
 
 namespace Project.Core
 {
+    /*
+     * Du coup vu qu'il est Mono tu peux le passer dans Gameplay
+     * peut etre a renommer en InputManager ?
+     */
     public class GameManager : MonoBehaviour
     {
+        //peut etre passer les event static, comme ça tout le monde peut y acceder
         public event Action<bool> LeftPressed; 
         public event Action<bool> RightPressed;
         public event Action<bool>  ReloadPressed;
