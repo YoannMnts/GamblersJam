@@ -1,29 +1,55 @@
 using System;
+using UnityEngine;
 
-//faisaint une struct, c'est plus leger
-//limite une data en sah
-[Serializable]
-public class FlipperSettings
+namespace Project.Gameplay.Flipper
 {
-    public float hitSpeed = 1400f;
-    public float returnSpeed = -800f;
-    public float maxTorque = 400f;
-}
+    public enum FlipperSide
+    {
+        Left,
+        Right
+    }
 
-public class FlipperLogic
-{
-    //pk tu fais pas le new ici ? ça le separe du runtime
-    private readonly FlipperSettings settings;
-    public bool IsPressed { get; private set; }
+    public class FlipperLogic
+    {
+        private readonly FlipperData settings;
+        internal readonly FlipperSide side;
 
-    public FlipperLogic(FlipperSettings settings) => this.settings = settings;
+        private bool isPressed;
+        
+        public FlipperLogic(FlipperData settings, FlipperSide side)
+        {
+            this.settings = settings;
+            this.side = side;
+        }
 
-    //il faudrait que ce soit lui qui se connecte au event directement
-    public void SetPressed(bool pressed) => IsPressed = pressed;
-    
-    //parfait ça ! la tu fait la separation, la logique te sert au calcul et le runtime reagit
-    public float GetMotorSpeed(float directionSign)
-        => (IsPressed ? settings.hitSpeed : settings.returnSpeed) * directionSign;
+        public float maxTorque => settings.maxTorque;
+        
+        public void OnEnable()
+        {
 
-    public float MaxTorque => settings.maxTorque;
+            if (side == FlipperSide.Left)
+                InputManager.LeftPressed += SetPressed;
+            else
+                InputManager.RightPressed += SetPressed;
+        }
+
+        public void OnDisable()
+        {
+
+            if (side == FlipperSide.Left)
+                InputManager.LeftPressed -= SetPressed;
+            else
+                InputManager.RightPressed -= SetPressed;
+        }
+
+        public void SetPressed(bool pressed)
+        {
+            Debug.Log(pressed);
+            isPressed = pressed;
+        }
+
+        public float GetMotorSpeed(float directionSign)
+            => (isPressed ? settings.hitSpeed : settings.returnSpeed) * directionSign;
+
+    }
 }

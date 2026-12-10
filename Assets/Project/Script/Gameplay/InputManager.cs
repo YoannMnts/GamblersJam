@@ -2,19 +2,14 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Project.Core
+namespace Project.Gameplay
 {
-    /*
-     * Du coup vu qu'il est Mono tu peux le passer dans Gameplay
-     * peut etre a renommer en InputManager ?
-     */
-    public class GameManager : MonoBehaviour
+    public class InputManager : MonoBehaviour
     {
-        //peut etre passer les event static, comme ça tout le monde peut y acceder
-        public event Action<bool> LeftPressed; 
-        public event Action<bool> RightPressed;
-        public event Action<bool>  ReloadPressed;
-        public event Action ReloadUnPressed;
+        public static event Action<bool> LeftPressed; 
+        public static event Action<bool> RightPressed;
+        public static event Action<bool>  ReloadPressed;
+        public static event Action ReloadUnPressed;
 
         private bool isInFlipperZone =  false;
         public void OnLeftClick(InputAction.CallbackContext context)

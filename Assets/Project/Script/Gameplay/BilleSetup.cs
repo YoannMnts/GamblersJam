@@ -6,13 +6,11 @@ namespace Project.Gameplay
     //c'est juste ton BilleRuntime enfaite
     public class BilleSetup : MonoBehaviour
     {
-        [SerializeField] private float distance = 5f; //dans une data
-        [SerializeField] private Vector2 direction = Vector2.down; //pk serializeField ?
-        [SerializeField] private LayerMask targetLayers; //dans une data
-
+        [SerializeField] private BilleData data;
         [field:SerializeField] public SpriteRenderer spriteRenderer {get; private set;}
         [field:SerializeField] public Collider2D selfCollider {get; private set;}
         
+        private Vector2 direction = Vector2.down;
         //je pense que pour l'ordre faut faire une classe a part qui connais chaque bille et leur order actuel
         //comme ça on centralise tout dans ce gars et c'est notre point d'accroche pour savoir qui est où
         private int currentOrder;
@@ -20,18 +18,13 @@ namespace Project.Gameplay
 
         private void Awake()
         {
-            selfCollider = GetComponent<Collider2D>();//pk les mettres en SerializeField alors ???
-            spriteRenderer = GetComponent<SpriteRenderer>();//pk les mettres en SerializeField alors ???
-        }
-        private void Start()
-        {
-            currentOrder = 1;//dans l'awake ce serait mieux
+            currentOrder = 1;
         }
         private void Update()
         {
             Vector2 origin = transform.position;
             //il y a surement un meilleure cast a faire
-            RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, distance, targetLayers);
+            RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, data.distance, data.targetLayers);
 
             foreach (RaycastHit2D hit in hits)
             {

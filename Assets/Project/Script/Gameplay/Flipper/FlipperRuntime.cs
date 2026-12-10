@@ -5,34 +5,24 @@ using UnityEngine;
 
 namespace Project.Gameplay.Flipper
 {
-    public enum FlipperSide
-    {
-        Left,
-        Right
-    }
-
     [Serializable]
     public class FlipperHingeEntry
     {
         public HingeJoint2D hinge;
         public float directionSign = 1f;
     }
-
-    //de ce que j'en comprend c'est plus un manager de tous les flipper nn ?
     public class FlipperRuntime : MonoBehaviour
     {
-        [SerializeField] private FlipperSide side;
         [SerializeField] private List<FlipperHingeEntry> hinges = new();
-        //dans une data (les deux autres en vrai c'est ok)
-        [SerializeField] private FlipperSettings settings = new();
-        
+        [SerializeField] private FlipperData settings;
+        [SerializeField] private FlipperSide side = new();
+
         private FlipperLogic logic;
-        private GameManager gameManager;
+        
 
         private void Awake()
         {
-            logic = new FlipperLogic(settings); //a mettre direcement dans la logique
-            gameManager = FindFirstObjectByType<GameManager>(); //bon... le static c'est mieux hein
+            logic = new FlipperLogic(settings, side);
             foreach (var flipper in hinges) 
                 if (flipper?.hinge != null) 
                     flipper.hinge.useMotor = true;
@@ -40,22 +30,12 @@ namespace Project.Gameplay.Flipper
 
         private void OnEnable()
         {
-            if (gameManager == null) return;
-
-            if (side == FlipperSide.Left)
-                gameManager.LeftPressed += logic.SetPressed;
-            else
-                gameManager.RightPressed += logic.SetPressed;
+            logic.OnEnable();
         }
 
         private void OnDisable()
         {
-            if (gameManager == null) return;
-
-            if (side == FlipperSide.Left)
-                gameManager.LeftPressed -= logic.SetPressed;
-            else
-                gameManager.RightPressed -= logic.SetPressed;
+            logic.OnDisable();
         }
 
         private void FixedUpdate()
@@ -64,8 +44,8 @@ namespace Project.Gameplay.Flipper
             {
                 if (flipper?.hinge == null) continue;
                 var motor = flipper.hinge.motor;
-                motor.motorSpeed = logic.GetMotorSpeed(flipper.directionSign); //très bien
-                motor.maxMotorTorque = logic.MaxTorque;
+                motor.motorSpeed = logic.GetMotorSpeed(flipper.directionSign);
+                motor.maxMotorTorque = logic.maxTorque;
                 flipper.hinge.motor = motor;
             }
         }

@@ -81,7 +81,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d53c4d0b99e589441b972905a48bd29e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project.Gameplay::Project.Gameplay.FriendDetection
-  myCollider: {fileID: 1616166004984911385}
 --- !u!1 &8455284503474978589
 GameObject:
   m_ObjectHideFlags: 0
@@ -253,8 +252,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e18a1c300c4e64ab8c67d74c46a878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project.Gameplay::Project.Gameplay.LayerCast
-  distance: 5
-  direction: {x: 0, y: -1}
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 64
+  data: {fileID: 11400000, guid: 1671d6c2d54636041873eeb150e74f0e, type: 2}
+  <spriteRenderer>k__BackingField: {fileID: 2498026685152759831}
+  <selfCollider>k__BackingField: {fileID: 1616166004984911385}
