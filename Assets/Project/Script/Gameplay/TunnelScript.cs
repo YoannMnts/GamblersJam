@@ -6,15 +6,25 @@ namespace Project.Gameplay
 {
     public class TunnelScript : MonoBehaviour
     {
-        private void OnTriggerStay2D(Collider2D other)
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.tag == "Ball")
+            if (other.CompareTag("Ball"))
             {
-                var order = other.gameObject.GetComponent<SpriteRenderer>().sortingOrder;
-                if (order >= 3)
-                {
-                    other.gameObject.GetComponent<SpriteRenderer>().sortingOrder = 5;
-                }
+                if(!other.TryGetComponent<BallRuntime>(out var runtime))
+                    return;
+                
+                runtime.ball.SetOrder(5);
+            }
+        }
+
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other.CompareTag("Ball"))
+            {
+                if(!other.TryGetComponent<BallRuntime>(out var runtime))
+                    return;
+                
+                runtime.ball.SetOrder(runtime.ball.defaultOrder);
             }
         }
     }

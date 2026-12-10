@@ -1,9 +1,4 @@
 using System;
-using System.Collections.Generic;
-using Project.Core.Bumper;
-using Project.Gameplay;
-using Sirenix.Utilities;
-using UnityEngine;
 
 namespace Project.Core
 {

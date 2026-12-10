@@ -12,9 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 814d30c7d6bb47c5a5de3cec6cba9137, type: 3}
   m_Name: BumperData
   m_EditorClassIdentifier: Project.Core::Project.Gameplay.BumperData
-  impulseForce: 5
-  pushAwayFromCenter: 1
-  customDirection: {x: 0, y: 1}
-  resetVelocityBeforePush: 0
-  ballTag: Ball
-  winScore: 10
+  <impulseForce>k__BackingField: 3
+  <pushAwayFromCenter>k__BackingField: 1
+  <customDirection>k__BackingField: {x: 0, y: 1}
+  <ballTag>k__BackingField: Ball
+  <winScore>k__BackingField: 10

@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Project.Core::Project.Gameplay.FlipperData
   hitSpeed: 1400
   returnSpeed: -800
-  maxTorque: 400
+  maxTorque: 679.64

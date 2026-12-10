@@ -35,13 +35,17 @@ namespace Project.Gameplay.Launcher
         
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.attachedRigidbody != null && other.gameObject.GetComponent<BilleSetup>())
+            Debug.Log($"Other attachedRigidbody : {other.attachedRigidbody}, BallRuntime : {other.gameObject.GetComponent<BallRuntime>()}");
+            if (other.attachedRigidbody != null && other.gameObject.GetComponent<BallRuntime>())
+            {
+                Debug.Log("aaaaaaaa");
                 targetBalls.Add(other.attachedRigidbody);
+            }
         }
 
         private void OnTriggerExit2D(Collider2D other)
         {
-            if (other.attachedRigidbody != null && other.gameObject.GetComponent<BilleSetup>())
+            if (other.attachedRigidbody != null && other.gameObject.GetComponent<BallRuntime>())
                 targetBalls.Remove(other.attachedRigidbody);
         }
         
@@ -55,7 +59,6 @@ namespace Project.Gameplay.Launcher
             
             foreach (var ball in targetBalls)
             {
-                ball.linearVelocity = Vector2.zero;
                 ball.AddForce(dir * impulse, ForceMode2D.Impulse);
             }
         }

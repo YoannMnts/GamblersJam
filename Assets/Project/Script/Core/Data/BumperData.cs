@@ -5,18 +5,23 @@ namespace Project.Gameplay
     [CreateAssetMenu(fileName = "BumperData", menuName = "Scriptable Objects/BumperData")]
     public class BumperData : ScriptableObject
     {
-        [Header("Propulsion")]
-        public float impulseForce = 8f;
-        public bool pushAwayFromCenter = true;
-        public Vector2 customDirection = Vector2.up;
-        public bool resetVelocityBeforePush = false;
+        [Header("Propulsion")] 
+        [field: SerializeField]
+        public float impulseForce { get; private set; } = 8f;
+        
+        [field: SerializeField]
+        public bool pushAwayFromCenter { get; private set; } = true;
+        
+        [field: SerializeField]
+        public Vector2 customDirection { get; private set; } = Vector2.up;
 
         [Header("Filter")]
-        [SerializeField]
-        public string ballTag = "Ball";
-        
-        [Header("Score")]
-        public int winScore = 10;
-        
+        [field: SerializeField]
+        public string ballTag { get; private set; } = "Ball";
+
+        [Header("Score")] 
+        [field: SerializeField]
+        public int winScore { get; private set; } = 10;
+
     }
 }

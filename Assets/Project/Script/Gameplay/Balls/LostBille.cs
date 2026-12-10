@@ -1,0 +1,16 @@
+using Goblfin;
+using UnityEngine;
+
+namespace Project.Gameplay
+{
+    public class LostBille : MonoBehaviour
+    {
+        private void OnCollisionEnter2D(Collision2D other)
+        {
+            if (!other.collider.TryGetComponent<BallRuntime>(out var runtime))
+                return;
+            Debug.Log(runtime);
+            BallManager.instance.RemoveBall(runtime.gameObject);
+        }
+    }
+}

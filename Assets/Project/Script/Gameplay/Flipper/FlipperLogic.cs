@@ -26,7 +26,6 @@ namespace Project.Gameplay.Flipper
         
         public void OnEnable()
         {
-
             if (side == FlipperSide.Left)
                 InputManager.LeftPressed += SetPressed;
             else

@@ -5,31 +5,20 @@ namespace Project.Gameplay.Bumper
 {
     public class BumperLogic
     {
-        public readonly BumperData BumperSettings;
-        public BumperLogic (BumperData bumperSettings) => BumperSettings = bumperSettings;
+        public readonly BumperData bumperSettings;
+
+        public BumperLogic (BumperData bumperSettings) => this.bumperSettings = bumperSettings;
         
-        //passe plutot les données que t'as besoin plutot que le RB lui même
-        //(worldCenterOfMass & linearVelocity)
-        public Vector2 Repulse(Rigidbody2D ball,Transform self) 
+        public Vector2 Repulse(Vector2 worldCenterOfMass,Transform self) 
         {
-            if (ball == null) return Vector2.zero;
-            if (!string.IsNullOrEmpty(BumperSettings.ballTag) && !ball.CompareTag(BumperSettings.ballTag)) return  Vector2.zero;
-            
-            Vector2 dir = BumperSettings.pushAwayFromCenter
-                ? (ball.worldCenterOfMass - (Vector2)self.position).normalized
-                : BumperSettings.customDirection.normalized;
+            Vector2 dir = bumperSettings.pushAwayFromCenter
+                ? (worldCenterOfMass - (Vector2)self.position).normalized
+                : bumperSettings.customDirection.normalized;
 
             if (dir.sqrMagnitude < 0.0001f)
                 dir = Vector2.up;
 
-            if (BumperSettings.resetVelocityBeforePush)
-                ball.linearVelocity = Vector2.zero;
-            return dir * BumperSettings.impulseForce;
-        }
-
-        public int WinPoint(int currentScore)
-        {
-            return currentScore+= BumperSettings.winScore;
+            return dir * bumperSettings.impulseForce;
         }
     }
 }
