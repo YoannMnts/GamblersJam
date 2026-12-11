@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2577889786912850307}
   - component: {fileID: 1096559893102488947}
   m_Layer: 0
-  m_Name: Ripples
+  m_Name: Ripples_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
