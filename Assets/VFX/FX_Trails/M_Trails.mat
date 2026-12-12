@@ -59,8 +59,8 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _Color01: {r: 102.6415, g: 0, b: 62.47742, a: 1}
-    - _Color02: {r: 0, g: 6.0619235, b: 23.908216, a: 1}
+    - _Color01: {r: 6.74568, g: 95.87451, b: 0, a: 1}
+    - _Color02: {r: 23.908218, g: 0.9556958, b: 0, a: 1}
     - _DissolveSpeed: {r: -0.5, g: 0, b: 0, a: 0}
     - _MainTextureSpeed: {r: -0.1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
