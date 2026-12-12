@@ -1,0 +1,37 @@
+<svg id="Groupe_1" data-name="Groupe 1" xmlns="http://www.w3.org/2000/svg" width="124.006" height="124.006" viewBox="0 0 512 512">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #d53a97;
+        stroke: #d53a97;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-width: 1px;
+        fill-rule: evenodd;
+      }
+
+      .cls-2 {
+        fill: #47a6c1;
+        stroke: #47a6c1;
+      }
+    </style>
+  </defs>
+  <path id="Forme_7" data-name="Forme 7" class="cls-1" d="M91,253l13-19L90,207l10-35L89,157l11-49,8,48,7,5-1,17,11,6V158s13.083-1.419,12-1,7,8,7,8l4-20,74,11,28,21,16,28,24-7,18,19,18-1v8l20,19,4-6,37,1,12,9,12-4v-9l17-16,7,5-7,3-5,5,5,14,43-2-27,19,2,13-3,15h9l2-9,15-12,7,1-12,13-3,11h6l-14,19-9,2-17,29s29.083-24.752,30-26,12-1,12-1l8-6h8l-4,7-14,10-2,19-25,17-37-8,2,10H361l-7-10-11-1,1,8-27,2-12-21-9,13-14,10-9-9-37,14-11-14-14,6v10l-19,1-48,26-13-17-38,1-7-7-13,2L48,356l-3-27L27,317V306l9-13-4-30,2-17,7,20,10,16V255l12-15-3-8-6,1,2-42,9,9,12,29,8-1Z"/>
+  <path id="Forme_1" data-name="Forme 1" class="cls-2" d="M97,362l57-175,55-4,50,52L186,344Z"/>
+  <path id="Forme_2" data-name="Forme 2" class="cls-1" d="M167,299c0.25-1.248,19-77,19-77l31,26S166.75,300.248,167,299Z"/>
+  <path id="Forme_3" data-name="Forme 3" class="cls-2" d="M210,331l64-94,24-1-43,97Z"/>
+  <path id="Forme_4" data-name="Forme 4" class="cls-2" d="M281,221l9-14,15,16Z"/>
+  <path id="Forme_5" data-name="Forme 5" class="cls-2" d="M276,327l23-74,26-12,6,62,14-43,28-16-31,98-28-14,1-29-9,1-7,25-20,2"/>
+  <path id="Forme_6" data-name="Forme 6" class="cls-2" d="M359,305l28-43,27-2,13,11-20,18-13-10-20,25,5,22,29-11,1-6-19,5,3-13,43-13-19,45-45,13Z"/>
+  <path id="Forme_8" data-name="Forme 8" class="cls-1" d="M273,192l22-17,8,7,20-19-11,19-2,11-15-6Z"/>
+  <path id="Forme_9" data-name="Forme 9" class="cls-1" d="M448,237l14-1,13-23-16,18Z"/>
+  <path id="Forme_10" data-name="Forme 10" class="cls-1" d="M51,204l1-18-8-22-2,15Z"/>
+  <path id="Forme_11" data-name="Forme 11" class="cls-1" d="M58,373L46,361l-12-2Z"/>
+  <path id="Forme_12" data-name="Forme 12" class="cls-2" d="M38,307l6-11,14,12,6,2,5,8-7,5,4,11,6,2,10,28H72L59,354l-3-17-4-15Z"/>
+  <path id="Forme_13" data-name="Forme 13" class="cls-2" d="M65,284l-2-17,7-11,3,12,5,20Z"/>
+  <path id="Forme_14" data-name="Forme 14" class="cls-2" d="M227,345c1.615,0.529,11,14,11,14l35-9,8,4,17-12-6-2-10,5s-29.538,1.965-31,2S225.385,344.471,227,345Z"/>
+  <path id="Forme_15" data-name="Forme 15" class="cls-2" d="M430,351l31-25-8,12v7l-12,10Z"/>
+  <path id="Forme_16" data-name="Forme 16" class="cls-2" d="M404,251l4,2,12-7h-6Z"/>
+  <path id="Forme_17" data-name="Forme 17" class="cls-2" d="M357,345v6l7,9h17l-15-7Z"/>
+</svg>
