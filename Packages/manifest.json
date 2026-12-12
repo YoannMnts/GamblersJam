@@ -1,7 +1,6 @@
 {
   "dependencies": {
     "com.helteix.channeled-properties": "2.1.0",
-    "com.helteix.singletons": "1.4.1",
     "com.kyrylokuzyk.primetween": "file:../Packages/com.kyrylokuzyk.primetween.tgz",
     "com.singularitygroup.hotreload": "git+https://gitlab.hotreload.net/root/hot-reload-releases.git#1.13.26",
     "com.unity.collab-proxy": "2.14.0",
