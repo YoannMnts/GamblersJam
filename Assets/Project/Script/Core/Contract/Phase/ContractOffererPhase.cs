@@ -25,21 +25,15 @@ namespace Project.Core.Contract
 
     protected override async Awaitable<bool> Execute(CancellationToken token)
     {
-        popUpInfo.Show(contract);
-        float timeToAccept = contract.timeToAccept;
+        var awaitAccept = new WaitAcceptContract(contract.timeToAccept);
+        var result = await awaitAccept.Run();
         
-        while (!accepted && timeToAccept > 0f)
-        {
-            timeToAccept-= Time.deltaTime;
-            await Awaitable.NextFrameAsync(token);
-        }
-
-        return accepted;
+        return result;
     }
 
     protected override Awaitable Dispose(CancellationToken token)
     {
-        popUpInfo.Hide(contract);
+        
         return base.Dispose(token);
     }
     }

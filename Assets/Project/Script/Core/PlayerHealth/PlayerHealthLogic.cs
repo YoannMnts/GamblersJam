@@ -1,36 +1,37 @@
 using System;
+using UnityEngine;
 
 namespace Project.Core
 {
-    public class PlayerHealthLogic
+    public static class PlayerHealthLogic
     {
-        public readonly PlayerHealthData settings;
-        public int currentHealth { get; private set; }
-        public bool isLoose => currentHealth <= 0;
+        public static readonly PlayerHealthData Settings;
+        public static int currentHealth { get; private set; }
+        public static bool isLoose => currentHealth <= 0;
+
+        static PlayerHealthLogic()
+        {
+            Settings = Resources.Load<PlayerHealthData>("Data");
+        }
         
         public static event Action Loose;
-        public event Action<int> UpdateHealth;
-        public PlayerHealthLogic(PlayerHealthData settings, int currentHealth)
-        {
-            this.settings = settings;
-            this.currentHealth = currentHealth;
-        }
+        public static event Action<int> UpdateHealth;
 
-        public void TakeDamage(int amount)
+        public static void TakeDamage(int amount)
         {
             if(isLoose || amount <= 0) return;
             HealthUpdate(currentHealth - amount);
         }
         
-        public void Heal(int amount)
+        public static void Heal(int amount)
         {
             if(isLoose || amount <= 0) return;
             HealthUpdate(currentHealth + amount);
         }
         
-        private void HealthUpdate(int amount)
+        private static void HealthUpdate(int amount)
         {
-            currentHealth = Math.Clamp(amount,0,settings.MaxHealth);
+            currentHealth = Math.Clamp(amount,0,Settings.MaxHealth);
             UpdateHealth?.Invoke(amount);
             
             if(isLoose) 

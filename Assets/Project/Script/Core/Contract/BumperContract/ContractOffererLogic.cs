@@ -23,20 +23,21 @@ namespace Project.Core.Contract
             if (OfferInProgress) return;
             OfferInProgress = true;
             
-            var contract = allContracts[Random.Range(0, allContracts.Count)];
+            ContractData contract = allContracts[Random.Range(0, allContracts.Count)];
 
-            bool result = await PhaseManager.Run(new ContractOffererPhase(contract, popUp));
-            OfferInProgress = false;
+            ContractOffererPhase contractPhase = new ContractOffererPhase(contract, popUp);
+            bool result = await (contractPhase.Run());
             
-            if (result != true)
-                return;
+            OfferInProgress = false;
 
-            var tableResult = PhaseManager.Run(new ContractToTablePhase(contract));
-            else
+            if (!result)
             {
-                //Tu perds des Hps;
+                PlayerHealthLogic.TakeDamage(contract.hpLost);
+                return;
             }
                 
+            var TablePhase = new ContractToTablePhase(contract);
+            TablePhase.RunAndForget();
         }
         
     }

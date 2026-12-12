@@ -8,12 +8,21 @@ namespace Project.Core.Contract
     {
         
         [field:SerializeField] public string contractName { get; private set; }
+        
         [field:SerializeField] public string description { get; private set; }
+        
         [field:SerializeField] public float timeToAccept { get; private set; }
+        [field:SerializeField] public float timeOnTable { get; private set; }
+        
         [field:SerializeField] public float hpWin { get; private set; }
-        [field:SerializeField] public float hpLostWin { get; private set; }
-        [field:SerializeField] public int BallsWin { get; private set; }
-        [field:SerializeField] public GameObject Prefab { get; private set; }
+        
+        [field:SerializeField] public int hpLost { get; private set; }
+        
+        [field:SerializeField] public int ballsWin { get; private set; }
+        
+        [field:SerializeField] public int scoreObjectif { get; private set; }
+        
+        [field:SerializeField] public GameObject prefab { get; private set; }
         
     }
 }

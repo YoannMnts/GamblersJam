@@ -1,21 +1,52 @@
+using System;
+using Helteix.Tools.Phases.Listeners;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 namespace Project.Core.Contract
 {
-    public class ContractPopUpRuntime : MonoBehaviour,IPointerClickHandler
+    public class ContractPopUpRuntime : MonoPhaseListener<WaitAcceptContract>,IPointerClickHandler
     {
-        
+        [SerializeField] private CanvasGroup canvasGroup;
         [field: SerializeField] public bool OfferAccepted;
+
+        private void Start()
+        {
+            OfferAccepted = false;
+        }
 
         public void OnPointerClick(PointerEventData eventData)
         {
             OfferAccepted = true;
         }
 
-        public void Show(ContractData contract) => contract.Prefab.SetActive(true);
+        protected override async void OnPhaseBegin(WaitAcceptContract phase)
+        {
+            base.OnPhaseBegin(phase);
+            OfferAccepted = false;
+            canvasGroup.Show();
+            
+            float timeToAccept = phase.timeToAccept;
         
+            while (timeToAccept > 0f)
+            {
+                if (OfferAccepted)
+                {
+                    phase.SetResult(true);
+                    return;
+                }
+                
+                timeToAccept-= Time.deltaTime;
+                await Awaitable.NextFrameAsync();
+            }
+            
+            phase.SetResult(false);
+        }
 
-        public void Hide(ContractData contract)=> contract.Prefab.SetActive(false);
+        protected override void OnPhaseEnd(WaitAcceptContract phase)
+        {
+            base.OnPhaseEnd(phase);
+            canvasGroup.Hide();
+        }
     }
 }
