@@ -1,0 +1,50 @@
+<svg id="Bam" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #d53a97;
+      }
+
+      .cls-1, .cls-3 {
+        stroke: #d53a97;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke-width: 1px;
+        fill-rule: evenodd;
+      }
+
+      .cls-2, .cls-3 {
+        fill: #47a6c1;
+      }
+
+      .cls-2 {
+        stroke: #47a6c1;
+      }
+    </style>
+  </defs>
+  <path id="Forme_44" data-name="Forme 44" class="cls-1" d="M17,402l17-43a91.2,91.2,0,0,0,9-3c1.759-.925,2.7-10.833,3-14s18-31,18-31l-1-13,20-41,2,8-3,11,11-14,4-18s13.241-30.075,14-31,20-16,20-16l3-10-4-3,73-35,3-12,24-24-13,21,3,4,5-6,1,6,22-7,21-20,10-3-6,7,2,4,20-18,11-1s-10.1,10.508-11,11-11,13-11,13l-5,15,11-4s0.574,5.258,0,7-3.488,7.341-4,10,11-4,11-4l12-20,20-4s9.635-9.534,10-11,0.574,10.925,0,12-18,6-18,6l-8,14,10-4-15,20s-8.769,4.862-11,6,7,10,7,10l-18,22-4,17-20,26,16,4,19-23,3-9,5,10,7-10,20-8-10,11,1,6,5-3-5,9,8,4,7-12,17-5s-12.426,11.925-13,14,0,9,0,9h19l15-12,21-1,6-16,9-2,10-17,18-11-17,18-3,17-10,5-2,9,1,11,13-11,8-9,10,14-1,13,10-5,4-8s1.574,7.925,1,9,11-7,11-7l14-16,12-5-10,9,7,2-6,10-9,8-4,15v17l14-11,7-14-2,16s-12.9,12.015-14,14-20,21-20,21-3.89,7.5-4,9-1,9-1,9l-14,11-9,18-4,14s-4.426,14.925-5,17a77.662,77.662,0,0,0-1,9l-25,8-21,12-23-17-2-10-13,11-22,16-22,2-3-21-19,20-17-2-7-18,4-10-18,9-58,15-5-15L56,392l-7,6Z"/>
+  <path id="Forme_38" data-name="Forme 38" class="cls-2" d="M43,383S153.241,188.258,155,188s121.908-40.075,122-38-55,137-55,137l-37-15,28,36-28,63Z"/>
+  <path id="Forme_39" data-name="Forme 39" class="cls-1" d="M118,347l34-61,32,29-12,30Z"/>
+  <path id="Forme_40" data-name="Forme 40" class="cls-1" d="M181,237l16-32,40-18-24,60Z"/>
+  <path id="Forme_41" data-name="Forme 41" class="cls-2" d="M186,388l66-116,70-20L284,379l-25,10,10-42H251l-11,23Z"/>
+  <path id="Forme_42" data-name="Forme 42" class="cls-1" d="M262,314l12-29,13-5-9,37Z"/>
+  <path id="Forme_43" data-name="Forme 43" class="cls-3" d="M292,388c0.759-1.258,36-119,36-119l53-21v62l24-41s35.241-10.075,37-9-44.759,123.592-46,124-24,8-24,8l24-71-23,33-12,4-1-41-8,2-14,54S291.241,389.258,292,388Z"/>
+  <path id="Forme_45" data-name="Forme 45" class="cls-1" d="M242,122l19-13-1-14,5-15L254,93l-6,17Z"/>
+  <path id="Forme_46" data-name="Forme 46" class="cls-1" d="M312,111l4-13,13-4-8,10Z"/>
+  <path id="Forme_47" data-name="Forme 47" class="cls-1" d="M309,206l12-5,4-18-15,10-6,6Z"/>
+  <path id="Forme_48" data-name="Forme 48" class="cls-1" d="M460,317l16-7,18-21-13,5Z"/>
+  <path id="Forme_49" data-name="Forme 49" class="cls-1" d="M428,203l2-7,11-9-7,14Z"/>
+  <path id="Forme_50" data-name="Forme 50" class="cls-2" d="M355,383v9l10,6v-9Z"/>
+  <path id="Forme_51" data-name="Forme 51" class="cls-2" d="M452,293l12-12-1-16,4-16-14,16Z"/>
+  <path id="Forme_52" data-name="Forme 52" class="cls-3" d="M430,226l4,7v12l-5-1Z"/>
+  <path id="Forme_53" data-name="Forme 53" class="cls-2" d="M253,134l14-15,3,7,8-3-10,11-14,5-10-3Z"/>
+  <path id="Forme_54" data-name="Forme 54" class="cls-2" d="M284,244l14-18,2,5Z"/>
+  <path id="Forme_55" data-name="Forme 55" class="cls-2" d="M436,323l8-5,2-13-6,6Z"/>
+  <path id="Forme_56" data-name="Forme 56" class="cls-2" d="M69,313l-3-14,8-17,2,15"/>
+  <path id="Forme_57" data-name="Forme 57" class="cls-2" d="M100,245c1.384-2.967,12-29,12-29l13-10"/>
+  <path id="Forme_58" data-name="Forme 58" class="cls-2" d="M21,397l9-24v19l8,5"/>
+  <path id="Forme_59" data-name="Forme 59" class="cls-2" d="M287,190l10-12-5-8,5-9-10,8,2,11"/>
+  <path id="Forme_60" data-name="Forme 60" class="cls-2" d="M385,248l6-4-6,55"/>
+  <path id="Forme_61" data-name="Forme 61" class="cls-2" d="M444,263L410,380l-9,3"/>
+</svg>
