@@ -10,17 +10,8 @@
       },
       "url": "https://upm.pckgs.io"
     },
-    "com.helteix.singletons": {
-      "version": "1.4.1",
-      "depth": 0,
-      "source": "registry",
-      "dependencies": {
-        "com.helteix.tools": "1.7.1"
-      },
-      "url": "https://upm.pckgs.io"
-    },
     "com.helteix.tools": {
-      "version": "1.7.1",
+      "version": "1.7.0",
       "depth": 1,
       "source": "registry",
       "dependencies": {},

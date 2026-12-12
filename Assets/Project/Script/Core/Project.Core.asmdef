@@ -3,7 +3,8 @@
     "rootNamespace": "Project.Core",
     "references": [
         "GUID:75469ad4d38634e559750d17036d5f7c",
-        "GUID:218d83f778a79c74791573f907cb34c7"
+        "",
+        "Project.Gameplay"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
