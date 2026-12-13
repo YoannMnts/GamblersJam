@@ -8,11 +8,13 @@ namespace Project.Gameplay.Bumper
     { 
         private BumperRuntime bumperRuntime;
        private AudioSource audioSource;
+       [SerializeField] ParticleSystem VFX;
 
         private void Awake()
         {
             bumperRuntime = GetComponent<BumperRuntime>();
             audioSource = GetComponent<AudioSource>();
+            VFX.Stop();
         }
 
         private void OnEnable()
@@ -27,6 +29,7 @@ namespace Project.Gameplay.Bumper
 
         private void Effect()
         {
+            VFX.Play();
             audioSource.Play();
         }
     }
