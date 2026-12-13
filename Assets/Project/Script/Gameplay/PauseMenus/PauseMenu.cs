@@ -32,7 +32,6 @@ namespace Project.Gameplay.PauseMenus
             {
                 Debug.Log("currentPause is not null");
                 currentPause.SetResult(false);
-                currentPause = null;
                 return;
             }
             
@@ -49,7 +48,6 @@ namespace Project.Gameplay.PauseMenus
         protected override void OnPhaseBegin(PausePhase phase)
         {
             base.OnPhaseBegin(phase);
-            
             canvasGroup.Show();
         }
 
@@ -57,6 +55,7 @@ namespace Project.Gameplay.PauseMenus
         {
             base.OnPhaseEnd(phase);
             canvasGroup.Hide();
+            currentPause = null;
         }
     }
 }
