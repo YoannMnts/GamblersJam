@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5b89a664b514a23844571d2721e7a98, type: 3}
   m_Name: ContractData
   m_EditorClassIdentifier: Project.Core::Project.Core.Contract.ContractData
-  <contractName>k__BackingField: 
+  <contractName>k__BackingField: AAAA
   <description>k__BackingField: 
-  <timeToAccept>k__BackingField: 0
-  <timeOnTable>k__BackingField: 0
-  <hpWin>k__BackingField: 0
-  <hpLost>k__BackingField: 0
-  <ballsWin>k__BackingField: 0
-  <scoreObjectif>k__BackingField: 0
-  <prefab>k__BackingField: {fileID: 0}
+  <timeToAccept>k__BackingField: 1
+  <timeOnTable>k__BackingField: 5
+  <hpWin>k__BackingField: 2
+  <hpLost>k__BackingField: 1
+  <ballsWin>k__BackingField: 2
+  <scoreObjectif>k__BackingField: 1000
+  <prefab>k__BackingField: {fileID: 4734052662960147763, guid: 684c0c1c0f174ee48a951d129a0953d3, type: 3}
