@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Helteix.Tools.Phases;
+using Project.Gameplay;
 using Random = UnityEngine.Random;
 
 namespace Project.Core.Contract
@@ -31,7 +32,12 @@ namespace Project.Core.Contract
             OfferInProgress = false;
                 
             var TablePhase = new ContractToTablePhase(contract);
-            TablePhase.RunAndForget();
+            var complete = await TablePhase.Run();
+
+            if (complete.value)
+            {
+                BallManager.instance.CreateBalls(contract.ballsWin);
+            }
         }
         
     }
