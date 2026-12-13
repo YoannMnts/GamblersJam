@@ -19,7 +19,6 @@ namespace Project.Gameplay.Flipper
 
         private FlipperLogic logic;
         
-
         private void Awake()
         {
             logic = new FlipperLogic(settings, side);

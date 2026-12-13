@@ -15,6 +15,7 @@ namespace Project.Gameplay.Flipper
         internal readonly FlipperSide side;
 
         private bool isPressed;
+        public static event Action SondPlay;
         
         public FlipperLogic(FlipperData settings, FlipperSide side)
         {
@@ -43,7 +44,7 @@ namespace Project.Gameplay.Flipper
 
         public void SetPressed(bool pressed)
         {
-            Debug.Log(pressed);
+            SondPlay?.Invoke();
             isPressed = pressed;
         }
 

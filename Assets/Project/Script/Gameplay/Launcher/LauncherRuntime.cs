@@ -12,6 +12,7 @@ namespace Project.Gameplay.Launcher
         [SerializeField] private List<Rigidbody2D> targetBalls;
         [SerializeField] private LauncherData logicSettings;
         [SerializeField] private Transform plunger;
+        [SerializeField] private AudioSource booster;
 
         private LauncherLogic Logic;
         private Tween plungerTween;
@@ -21,6 +22,7 @@ namespace Project.Gameplay.Launcher
         {
             Logic = new LauncherLogic(logicSettings);
             restY = plunger.localPosition.y;
+            booster =  GetComponent<AudioSource>();
         }
 
         private void OnEnable()
@@ -74,6 +76,7 @@ namespace Project.Gameplay.Launcher
         
         private void PushBalls(float impulse)
         {
+            booster.Play();
             Release();
             if (targetBalls.Count == 0) return;
 
