@@ -1,4 +1,5 @@
 using Goblfin;
+using Project.Core;
 using UnityEngine;
 
 namespace Project.Gameplay
@@ -18,6 +19,7 @@ namespace Project.Gameplay
             Debug.Log(runtime);
             BallManager.instance.RemoveBall(runtime.gameObject);
             audioSource.Play();
+            PlayerHealthLogic.TakeDamage(10);
         }
     }
 }
