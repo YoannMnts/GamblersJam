@@ -8,7 +8,12 @@ namespace Project.Core.Contract
     public class ContractPopUpRuntime : MonoPhaseListener<WaitAcceptContract>,IPointerClickHandler
     {
         [SerializeField] private CanvasGroup canvasGroup;
-        [field: SerializeField] public bool OfferAccepted;
+        public bool OfferAccepted;
+
+        private void Awake()
+        {
+            canvasGroup.Hide();
+        }
 
         private void Start()
         {

@@ -1,9 +1,11 @@
 using System;
+using Unity.Scripting.LifecycleManagement;
 
 namespace Project.Core
 {
 
-    public static class ScoreManager
+    [AutoStaticsCleanup]
+    public static partial class ScoreManager
     {
         public static int currentScore = 0;
         
@@ -15,7 +17,6 @@ namespace Project.Core
             currentScore += winPoint;
             OnScoreChanged?.Invoke(currentScore);
             OnWinPoint?.Invoke(winPoint);
-            
         }
         
     }

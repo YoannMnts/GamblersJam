@@ -20,6 +20,7 @@ namespace Project.Core.Contract
             if(!collision.collider.TryGetComponent<BallRuntime>(out _))
                 return;
             
+            Debug.Log("OnCollisionEnter");
             logic.BumpContract();
         }
         
