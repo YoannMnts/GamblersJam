@@ -2,6 +2,7 @@ using System;
 using Project.Gameplay;
 using Project.Gameplay.Bumper;
 using UnityEngine;
+using UnityEngine.VFX;
 
 namespace Project.Core.Bumper
 {
@@ -10,6 +11,7 @@ namespace Project.Core.Bumper
         private BumperLogic bumperLogic;
         
         [SerializeField] private BumperData bumperSettings;
+        public event Action VisualEffect;
 
         private void Awake()
         {
@@ -25,6 +27,7 @@ namespace Project.Core.Bumper
             var force = bumperLogic.Repulse(collider.attachedRigidbody.worldCenterOfMass,this.transform);
             collider.attachedRigidbody.AddForce(force * bumperSettings.impulseForce, ForceMode2D.Impulse);
             ScoreManager.WinPoint(bumperSettings.winScore);
+            VisualEffect?.Invoke();
         }
     }
 }
