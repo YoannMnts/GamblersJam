@@ -23,8 +23,8 @@ namespace Project.Core.Contract
             
             var instance = Instantiate(contractPrefab, transform);
             count++;
-            instance.Setup(contract.scoreObjectif, phase);
-            phase.contract = instance;
+            instance.Setup(contract.scoreObjectif, phase, count);
+            phase.index = count;
         }
 
         protected override void OnPhaseEnd(ContractToTablePhase phase)
@@ -33,9 +33,12 @@ namespace Project.Core.Contract
             if(count <= 0)
                 return;
 
-            foreach (Contract child in transform)
+            foreach (Transform child in transform)
             {
-                if (child != phase.contract) 
+                if(!child.TryGetComponent<Contract>(out var contract))
+                    continue;
+                
+                if (contract.Count != phase.index) 
                     continue;
                 
                 Destroy(child.gameObject);

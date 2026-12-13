@@ -12,19 +12,22 @@ namespace Project.Core.Contract
 
         private int goalAmount;
         private int currentAmount;
-        
-        private ContractToTablePhase currentPhase;
 
-        public void Setup(int goal, ContractToTablePhase phase)
+        public int Count { get; private set; }
+        public ContractToTablePhase CurrentPhase { get; private set; }
+
+        public void Setup(int goal, ContractToTablePhase phase, int count)
         {
             this.goalAmount = goal;
-            currentPhase = phase;
+            CurrentPhase = phase;
+            Count = count;
             Clock();
         }
 
+
         private async void Clock()
         {
-            var contractData = currentPhase.contractData;
+            var contractData = CurrentPhase.contractData;
             var currentTime = contractData.timeOnTable;
             while (currentTime >= 0)
             {
@@ -32,7 +35,7 @@ namespace Project.Core.Contract
                 await Awaitable.NextFrameAsync();
             }
             
-            currentPhase?.SetResult(false);
+            CurrentPhase?.SetResult(false);
         }
 
         private void OnEnable()
@@ -50,8 +53,10 @@ namespace Project.Core.Contract
             currentAmount += amount;
             goalText.text = $"{currentAmount} / {goalAmount}";
             
-            if(currentAmount >= goalAmount)
-                currentPhase.SetResult(true);
+            if (currentAmount >= goalAmount)
+            {
+                CurrentPhase.SetResult(true);
+            }
         }
     }
 }

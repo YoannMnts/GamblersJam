@@ -8,7 +8,7 @@ namespace Project.Core.Contract
     public class ContractToTablePhase : PhaseCompletionSource<bool>
     {
         public readonly ContractData  contractData;
-        public Contract contract;
+        public int index;
         
         public ContractToTablePhase(ContractData contractData)
         {
