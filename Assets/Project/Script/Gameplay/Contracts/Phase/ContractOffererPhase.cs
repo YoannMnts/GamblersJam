@@ -25,10 +25,7 @@ namespace Project.Core.Contract
 
     protected override async Awaitable<bool> Execute(CancellationToken token)
     {
-        var awaitAccept = new WaitAcceptContract(contract.timeToAccept);
-        var result = await awaitAccept.Run();
-        
-        return result;
+        return true;
     }
 
     protected override Awaitable Dispose(CancellationToken token)

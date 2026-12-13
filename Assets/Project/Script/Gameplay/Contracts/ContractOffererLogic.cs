@@ -29,12 +29,6 @@ namespace Project.Core.Contract
             bool result = await (contractPhase.Run());
             
             OfferInProgress = false;
-
-            if (!result)
-            {
-                PlayerHealthLogic.TakeDamage(contract.hpLost);
-                return;
-            }
                 
             var TablePhase = new ContractToTablePhase(contract);
             TablePhase.RunAndForget();
