@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Goblfin;
+using Project.Core;
 using Project.Core.PoolObjectSysteme;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -70,7 +71,10 @@ namespace Project.Gameplay
             RemoveBall(ballRuntime.ball);
             PrefabPool.Release(ball.gameObject);
             if (currentBalls.Count <= 0)
+            {
                 SceneManager.LoadScene(0);
+                ScoreManager.ResetScore();
+            }
         }
 
         public bool TryGetBall(Ball ball, out BallRuntime runtime)

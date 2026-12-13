@@ -1,13 +1,15 @@
 using System;
 using Unity.Scripting.LifecycleManagement;
+using UnityEngine;
 
 namespace Project.Core
 {
 
-    [AutoStaticsCleanup]
+    
     public static partial class ScoreManager
     {
-        public static int currentScore = 0;
+        [AutoStaticsCleanup]
+        public static int currentScore;
         
         public static event Action<int> OnScoreChanged;
         public static event Action<int> OnWinPoint;
@@ -19,5 +21,6 @@ namespace Project.Core
             OnWinPoint?.Invoke(winPoint);
         }
         
+        public static void ResetScore() => currentScore = 0;
     }
 }
