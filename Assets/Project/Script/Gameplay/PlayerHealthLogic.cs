@@ -42,11 +42,6 @@ namespace Project.Core
             int maxHealth = Settings != null ? Settings.MaxHealth : 100;
             currentHealth = Math.Clamp(amount, 0, maxHealth);
             UpdateHealth?.Invoke(currentHealth);
-            if (currentHealth == 0)
-            {
-                SceneManager.LoadScene(0);
-                ScoreManager.ResetScore();
-            }
         }
     }
 }
