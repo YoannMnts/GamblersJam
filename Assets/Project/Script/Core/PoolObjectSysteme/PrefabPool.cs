@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
+using UnityEngine.SceneManagement;
 
 namespace Goblfin
 {
@@ -56,6 +57,7 @@ namespace Goblfin
 
 		public static void Release(GameObject instance)
 		{ 
+			if (instance == null || !instance.activeSelf) return;
 			if (!instance.gameObject.activeSelf) return;
 			if (instance.TryGetComponent(out PooledInstance pooled)
 			    && Pools.TryGetValue(pooled.source, out ObjectPool<GameObject> pool))
@@ -68,6 +70,15 @@ namespace Goblfin
 			}
 		}
 
+		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+		private static void Init()
+		{
+			Pools.Clear();
+			SceneManager.sceneUnloaded -= OnSceneUnloaded;
+			SceneManager.sceneUnloaded += OnSceneUnloaded;
+		}
+
+		private static void OnSceneUnloaded(Scene scene) => Pools.Clear();
 		
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void Reset() => Pools.Clear();

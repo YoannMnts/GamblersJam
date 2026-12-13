@@ -36,7 +36,13 @@ namespace Project.Gameplay
 
         private void Update()
         {
+            if (ball == null) return;
             ball.CollectNeighbours(transform.position, selfCollider);
+        }
+        
+        private void OnDestroy()
+        {
+            if (ball != null) ball.OnOrderChange -= SetSortingOrder;
         }
     }
 }

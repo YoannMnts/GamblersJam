@@ -22,12 +22,14 @@ namespace Project.Gameplay
         
         private void Awake()
         {
-            if(instance != null)
+            if (instance != null && instance != this)
             {
                 Destroy(gameObject);
+                return;    
             }
 
             instance = this;
+            currentBalls.Clear();
             CreateBall();
         }
 
@@ -68,6 +70,12 @@ namespace Project.Gameplay
         public bool TryGetBall(Ball ball, out BallRuntime runtime)
         {
             return currentBalls.TryGetValue(ball, out runtime);
+        }
+        
+        private void OnDestroy()
+        {
+            if (instance == this) instance = null;
+            currentBalls.Clear();
         }
     }
 }

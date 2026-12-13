@@ -9,10 +9,5 @@ namespace Project.Gameplay
         {
             SceneManager.LoadScene(sceneName);
         }
-
-        public void LoadSceneByIndex(int buildIndex)
-        {
-            SceneManager.LoadScene(buildIndex);
-        }
     }
 }
