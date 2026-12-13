@@ -15,7 +15,7 @@ ScriptedImporter:
   alignment: 0
   customPivot: {x: 0, y: 0}
   generatePhysicsShape: 0
-  viewportOptions: 1
+  viewportOptions: 0
   preserveViewport: 0
   advancedMode: 0
   tessellationMode: 0
@@ -29,7 +29,7 @@ ScriptedImporter:
   maxTangentAngleEnabled: 0
   maxTangentAngle: 5
   keepTextureAspectRatio: 1
-  textureSize: 256
+  textureSize: 477
   textureWidth: 256
   textureHeight: 256
   wrapMode: 0
@@ -47,7 +47,7 @@ ScriptedImporter:
       serializedVersion: 2
       x: 0
       y: 0
-      width: 256
-      height: 128
+      width: 477
+      height: 171
     SpriteID: 4fe52fa23f1fd7c4a84354fed6bc682e
     PhysicsOutlines: []

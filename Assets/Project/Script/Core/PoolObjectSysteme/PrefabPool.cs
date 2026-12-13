@@ -48,7 +48,7 @@ namespace Goblfin
 				actionOnRelease: go => go.SetActive(false),
 				actionOnDestroy: go => { if (go != null) Object.Destroy(go); },
 				defaultCapacity: 8,
-				maxSize: 64);
+				maxSize: 1640);
 
 			Pools[prefab] = pool;
 			return pool;

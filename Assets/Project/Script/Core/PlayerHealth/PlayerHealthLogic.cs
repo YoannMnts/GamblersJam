@@ -12,31 +12,37 @@ namespace Project.Core
         static PlayerHealthLogic()
         {
             Settings = Resources.Load<PlayerHealthData>("Data");
+            currentHealth = Settings != null ? Settings.MaxHealth : 100;
         }
         
         public static event Action Loose;
         public static event Action<int> UpdateHealth;
 
+        public static void ResetHealth()
+        {
+            currentHealth = Settings != null ? Settings.MaxHealth : 100;
+            UpdateHealth?.Invoke(currentHealth);
+        }
+
         public static void TakeDamage(int amount)
         {
-            if(isLoose || amount <= 0) return;
+            if (isLoose || amount <= 0) return;
             HealthUpdate(currentHealth - amount);
         }
         
         public static void Heal(int amount)
         {
-            if(isLoose || amount <= 0) return;
+            if (isLoose || amount <= 0) return;
             HealthUpdate(currentHealth + amount);
         }
         
         private static void HealthUpdate(int amount)
         {
-            currentHealth = Math.Clamp(amount,0,Settings.MaxHealth);
-            UpdateHealth?.Invoke(amount);
-            
-            if(isLoose) 
+            int maxHealth = Settings != null ? Settings.MaxHealth : 100;
+            currentHealth = Math.Clamp(amount, 0, maxHealth);
+            UpdateHealth?.Invoke(currentHealth);
+            if (isLoose) 
                 Loose?.Invoke();
-                
         }
     }
 }

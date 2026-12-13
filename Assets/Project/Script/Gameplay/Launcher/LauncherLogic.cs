@@ -30,7 +30,6 @@ namespace Project.Gameplay
         public void Load(bool pressed)
         {
             isCharging = pressed;
-            Debug.Log(isCharging);
         }
 
         public void Tick(float dt)
@@ -38,7 +37,6 @@ namespace Project.Gameplay
             if (!isCharging) return;
             float rate = settings.chargeDuration > 0.001f ? 1f / settings.chargeDuration : 1f;
             charge = Mathf.Clamp01(charge + rate * dt);
-            Debug.Log(charge);
         }
         
         private void Fire()

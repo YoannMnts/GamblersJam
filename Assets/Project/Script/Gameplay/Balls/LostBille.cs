@@ -16,10 +16,10 @@ namespace Project.Gameplay
         {
             if (!other.collider.TryGetComponent<BallRuntime>(out var runtime))
                 return;
-            Debug.Log(runtime);
+            
+            PlayerHealthLogic.TakeDamage(50);
             BallManager.instance.RemoveBall(runtime.gameObject);
             audioSource.Play();
-            PlayerHealthLogic.TakeDamage(10);
         }
     }
 }
