@@ -1,4 +1,6 @@
 using System;
+using Helteix.Tools.Phases;
+using Project.Gameplay.PauseMenus;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +12,7 @@ namespace Project.Gameplay
         public static event Action<bool> RightPressed;
         public static event Action<bool>  ReloadPressed;
         public static event Action ReloadUnPressed;
+        public static event Action OnPauseButtonPressed;
 
         private bool isInFlipperZone =  false;
         public void OnLeftClick(InputAction.CallbackContext context)
@@ -52,5 +55,12 @@ namespace Project.Gameplay
             isInFlipperZone = false;
         }
 
+        public void OnEscapeClick(InputAction.CallbackContext context)
+        {
+            if(!context.performed)
+                return;
+
+            OnPauseButtonPressed?.Invoke();
+        }
     }
 }
