@@ -10,6 +10,7 @@ namespace Project.Core
         private ScoreField scoreField;
 
         private List<int> scoreList = new List<int>();
+
         private void OnEnable()
         {
             ScoreManager.OnWinPoint += OnWinningPoint;
@@ -25,6 +26,11 @@ namespace Project.Core
             scoreList.Add(amount);
             var reverse = new List<int>(scoreList);
             reverse.Reverse();
+            if (scoreList.Count > 5)
+            {
+                scoreList.Clear();
+                scoreField.ClearUI();
+            }
             scoreField.Instantiate(reverse);
         }
     }

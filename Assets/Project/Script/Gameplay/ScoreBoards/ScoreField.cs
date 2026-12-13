@@ -21,9 +21,12 @@ namespace Project.Core
 
         public void ClearUI()
         {
-            foreach (Score child in transform)
+            foreach (Transform child in transform)
             {
-                child.ClearUI();
+                if(!child.TryGetComponent<Score>(out var score))
+                    continue;
+                
+                score.ClearUI();
                 Destroy(child.gameObject);
             }
         }

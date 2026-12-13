@@ -15,9 +15,9 @@ MonoBehaviour:
   <contractName>k__BackingField: AAAA
   <description>k__BackingField: 
   <timeToAccept>k__BackingField: 1
-  <timeOnTable>k__BackingField: 5
+  <timeOnTable>k__BackingField: 30
   <hpWin>k__BackingField: 2
   <hpLost>k__BackingField: 1
-  <ballsWin>k__BackingField: 2
+  <ballsWin>k__BackingField: 1
   <scoreObjectif>k__BackingField: 1000
   <prefab>k__BackingField: {fileID: 4734052662960147763, guid: 684c0c1c0f174ee48a951d129a0953d3, type: 3}
