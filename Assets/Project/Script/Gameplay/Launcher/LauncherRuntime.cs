@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Project.Core;
+using PrimeTween;
 using UnityEngine;
 
 namespace Project.Gameplay.Launcher
@@ -11,13 +11,16 @@ namespace Project.Gameplay.Launcher
         [Header("Ball Detection")]
         [SerializeField] private List<Rigidbody2D> targetBalls;
         [SerializeField] private LauncherData logicSettings;
+        [SerializeField] private Transform plunger;
 
         private LauncherLogic Logic;
-        
+        private Tween plungerTween;
+        private float restY;
 
         private void Awake()
         {
             Logic = new LauncherLogic(logicSettings);
+            restY = plunger.localPosition.y;
         }
 
         private void OnEnable()
@@ -30,15 +33,35 @@ namespace Project.Gameplay.Launcher
         {
             Logic.OnDisable();
             Logic.FireBall -= PushBalls;
+            
+            plungerTween.Stop();
+            SetPlungerY(restY);
         }
-        private void Update() => Logic.Tick(Time.deltaTime);
+        private void Update()
+        {
+            Logic.Tick(Time.deltaTime);
+
+            if (Logic.isCharging)
+                SetPlungerY(Mathf.Lerp(restY, restY - 0.5f, Logic.Charge01));
+        }
+        
+        private void Release()
+        {
+            plungerTween.Stop();
+            plungerTween = Tween.LocalPositionY(plunger, restY, 0.12f, Ease.OutBack);
+        }
+
+        private void SetPlungerY(float y)
+        {
+            var p = plunger.localPosition;
+            p.y = y;
+            plunger.localPosition = p;
+        }
         
         private void OnTriggerEnter2D(Collider2D other)
         {
-            Debug.Log($"Other attachedRigidbody : {other.attachedRigidbody}, BallRuntime : {other.gameObject.GetComponent<BallRuntime>()}");
             if (other.attachedRigidbody != null && other.gameObject.GetComponent<BallRuntime>())
             {
-                Debug.Log("aaaaaaaa");
                 targetBalls.Add(other.attachedRigidbody);
             }
         }
@@ -51,6 +74,7 @@ namespace Project.Gameplay.Launcher
         
         private void PushBalls(float impulse)
         {
+            Release();
             if (targetBalls.Count == 0) return;
 
             Vector2 dir = Vector2.up.sqrMagnitude > 0.0001f
@@ -58,10 +82,7 @@ namespace Project.Gameplay.Launcher
                 : Vector2.up;
             
             foreach (var ball in targetBalls)
-            {
                 ball.AddForce(dir * impulse, ForceMode2D.Impulse);
-            }
         }
     }
-    
 }

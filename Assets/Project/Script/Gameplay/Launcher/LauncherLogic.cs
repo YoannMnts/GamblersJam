@@ -12,6 +12,7 @@ namespace Project.Gameplay
 
         public bool isCharging  { get; private set; }
         private float charge { get; set; }
+        public float Charge01 => charge;
         
         public event Action<float> FireBall;
 
