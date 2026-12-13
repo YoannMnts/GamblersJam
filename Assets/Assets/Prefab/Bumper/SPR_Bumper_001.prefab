@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 599914244356558437}
   - component: {fileID: 1255252989549431751}
   - component: {fileID: 7177769305880079808}
+  - component: {fileID: 6179817168284409400}
   m_Layer: 0
   m_Name: SPR_Bumper_001
   m_TagString: Untagged
@@ -143,3 +144,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Project.Gameplay::Project.Core.Bumper.BumperRuntime
   bumperSettings: {fileID: 11400000, guid: 885a3657aa2261b4593c45499cc6b4c1, type: 2}
+--- !u!114 &6179817168284409400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9222492943932361181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f407e9bbeaeb4ed6aa0e69afdf95fd99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project.Gameplay::Project.Core.Contract.ContractOffererRuntime
+  allContracts: []

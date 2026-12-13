@@ -20,7 +20,7 @@ namespace Project.Gameplay
         public Ball(BallData  ballData)
         {
             _ballData = ballData;
-            defaultOrder = 1;
+            defaultOrder = 3;
             _currentOrder  = defaultOrder;
         }
 

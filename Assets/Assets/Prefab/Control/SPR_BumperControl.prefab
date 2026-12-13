@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 394374733386869546}
   - component: {fileID: 9160853067007365285}
   - component: {fileID: 5727705228510291953}
-  - component: {fileID: 8307909407923321314}
+  - component: {fileID: 2382579097240408812}
   m_Layer: 0
   m_Name: SPR_BumperControl
   m_TagString: Untagged
@@ -28,13 +28,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3344735631836226762}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.18223555, w: 0.9832549}
+  m_LocalRotation: {x: 0, y: 0, z: -0.18223555, w: 0.9832549}
   m_LocalPosition: {x: 13.443, y: 3.349, z: 0}
   m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -21}
 --- !u!212 &394374733386869546
 SpriteRenderer:
   serializedVersion: 3
@@ -137,8 +137,8 @@ HingeJoint2D:
   m_BreakTorque: Infinity
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
-  m_Anchor: {x: -0.42, y: 0}
-  m_ConnectedAnchor: {x: 13.435158, y: 3.3520103}
+  m_Anchor: {x: -12.36, y: -1.39}
+  m_ConnectedAnchor: {x: -0.1667437, y: -3.572365}
   m_UseConnectedAnchor: 1
   m_UseMotor: 0
   m_Motor:
@@ -148,8 +148,8 @@ HingeJoint2D:
   m_AngleLimits:
     m_LowerAngle: 0
     m_UpperAngle: -45
---- !u!61 &8307909407923321314
-BoxCollider2D:
+--- !u!68 &2382579097240408812
+EdgeCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -183,14 +183,64 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 40.96, y: 40.96}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+  m_Points:
+  - {x: 13.156084, y: -7.99806}
+  - {x: 17.448706, y: -7.6681576}
+  - {x: 18.204218, y: -7.548099}
+  - {x: 18.686674, y: -7.329995}
+  - {x: 19.145216, y: -7.0533066}
+  - {x: 19.72146, y: -6.5200315}
+  - {x: 20.180105, y: -5.8113656}
+  - {x: 20.352865, y: -5.3535895}
+  - {x: 20.431429, y: -5.053122}
+  - {x: 20.492428, y: -4.5912313}
+  - {x: 20.487545, y: -4.08228}
+  - {x: 20.485556, y: -3.6758893}
+  - {x: 20.447361, y: -3.2198591}
+  - {x: 20.274265, y: -2.5661047}
+  - {x: 19.90679, y: -1.6863185}
+  - {x: 19.709234, y: -1.3537986}
+  - {x: 19.363804, y: -0.99224806}
+  - {x: 18.896305, y: -0.73135006}
+  - {x: 18.092243, y: -0.42284644}
+  - {x: 15.651968, y: 0.27037418}
+  - {x: 13.865499, y: 0.7103826}
+  - {x: -3.920113, y: 4.973041}
+  - {x: -6.8655643, y: 5.6415973}
+  - {x: -8.670385, y: 5.951583}
+  - {x: -11.137957, y: 6.0142365}
+  - {x: -13.14291, y: 5.8143997}
+  - {x: -14.24891, y: 5.5926824}
+  - {x: -15.480292, y: 5.1899734}
+  - {x: -16.737556, y: 4.601487}
+  - {x: -17.518387, y: 4.0695744}
+  - {x: -18.046534, y: 3.6537735}
+  - {x: -18.55494, y: 3.1848469}
+  - {x: -18.946789, y: 2.748237}
+  - {x: -19.450737, y: 2.0430696}
+  - {x: -19.818666, y: 1.4172497}
+  - {x: -20.17064, y: 0.5655147}
+  - {x: -20.296255, y: 0.019086916}
+  - {x: -20.412199, y: -0.7382394}
+  - {x: -20.477076, y: -1.5180625}
+  - {x: -20.452454, y: -2.2691345}
+  - {x: -20.420197, y: -2.80568}
+  - {x: -20.184336, y: -3.6653123}
+  - {x: -19.894249, y: -4.364027}
+  - {x: -19.098944, y: -5.75974}
+  - {x: -18.351625, y: -6.5893455}
+  - {x: -17.562963, y: -7.300992}
+  - {x: -16.10423, y: -8.22941}
+  - {x: -14.846717, y: -8.755948}
+  - {x: -13.4978285, y: -9.095382}
+  - {x: -12.403392, y: -9.247308}
+  - {x: -11.862361, y: -9.291227}
+  - {x: -10.809604, y: -9.322792}
+  - {x: -9.150244, y: -9.259829}
+  - {x: -1.677812, y: -8.782677}
+  - {x: 13.132581, y: -7.9978485}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
