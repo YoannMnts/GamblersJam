@@ -8,21 +8,9 @@ namespace Project.Core
         [SerializeField] private Image image;
         [SerializeField] private PlayerHealthData data;
 
-        private float GetMaxHealth()
-        {
-            if (PlayerHealthLogic.Settings != null && PlayerHealthLogic.Settings.MaxHealth > 0)
-                return PlayerHealthLogic.Settings.MaxHealth;
-
-            if (data != null && data.MaxHealth > 0)
-                return data.MaxHealth;
-
-            return 100f;
-        }
-
         private void OnEnable()
         {
             PlayerHealthLogic.UpdateHealth += UpdateVisuel;
-            SetFillAmount(PlayerHealthLogic.currentHealth);
         }
 
         private void OnDisable()
@@ -40,8 +28,7 @@ namespace Project.Core
             if (image == null)
                 return;
 
-            float maxHealth = GetMaxHealth();
-            image.fillAmount = Mathf.Clamp01(currentHealth / maxHealth);
+            image.fillAmount = Mathf.Clamp01(currentHealth / data.MaxHealth);
         }
     }
 }

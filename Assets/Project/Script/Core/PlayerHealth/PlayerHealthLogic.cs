@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Project.Core
 {
@@ -41,8 +42,8 @@ namespace Project.Core
             int maxHealth = Settings != null ? Settings.MaxHealth : 100;
             currentHealth = Math.Clamp(amount, 0, maxHealth);
             UpdateHealth?.Invoke(currentHealth);
-            if (isLoose) 
-                Loose?.Invoke();
+            if (currentHealth == 0) 
+                SceneManager.LoadScene(0);
         }
     }
 }

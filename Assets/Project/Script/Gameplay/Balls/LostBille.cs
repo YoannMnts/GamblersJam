@@ -17,7 +17,7 @@ namespace Project.Gameplay
             if (!other.collider.TryGetComponent<BallRuntime>(out var runtime))
                 return;
             
-            PlayerHealthLogic.TakeDamage(50);
+            PlayerHealthLogic.TakeDamage(10);
             BallManager.instance.RemoveBall(runtime.gameObject);
             audioSource.Play();
         }
