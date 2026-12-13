@@ -15,7 +15,7 @@ namespace Project.Core.Contract
             logic = new ContractOffererLogic(allContracts,popUp);
         }
 
-        private void OnCollisionEnter(Collision collision)
+        private void OnCollisionEnter2D(Collision2D collision)
         {
             if(!collision.collider.TryGetComponent<BallRuntime>(out _))
                 return;
